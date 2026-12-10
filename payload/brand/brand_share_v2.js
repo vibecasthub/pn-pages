@@ -29,7 +29,9 @@ const rows=[];for(const f of SITES){const st=await (await of(PN.B+'/funnels/funn
  const x=await PN.load(pid);const head=x.pd.trackingCode.headerCode||'';const m=head.match(/https:\/\/files\.leadconnectorhq\.com\/file\/[a-f0-9]+\/pn-([a-z0-9-]+)-share-v1\.jpg/);if(!m||/^(hotels|padel-levels)$/.test(m[1]))continue;
  const els=PN.cc(x.pd);if(els.length!==1)continue;const body=els[0].extra.customCode.value.rawCustomCode;const hm=body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);if(!hm){BP.fail.push(s.url+' no h1');continue}
  const urls=[...body.matchAll(/(?:src=["']|url\((?:&quot;|["'])?|srcset=["'])(https:\/\/[^"')\s,]+?\.(?:jpe?g|png|webp|JPE?G))/g)].map(q=>q[1]);
- const hero=urls.find(u=>/hero|home-card/i.test(u.split('/').pop()))||urls.find(u=>/wikimedia\.org/.test(u))||m[0];
+ let hero=urls.find(u=>/hero|home-card/i.test(u.split('/').pop()))||urls.find(u=>/wikimedia\.org/.test(u))||m[0];
+ // the lazy regex stops at the first .jpg, cutting wikimedia thumbs to .../thumb/x/xx/File.jpg (not an image): add the size suffix back
+ if(/wikimedia\.org\/.*\/thumb\//.test(hero)&&!/\/\d+px-[^/]+$/.test(hero))hero+='/1280px-'+hero.split('/').pop();
  rows.push({url:s.url,pid,src:m[0],hero,lang:/^\/es\//.test(s.url)?'es':/^\/nl\//.test(s.url)?'nl':'en',title:new DOMParser().parseFromString(hm[1],'text/html').body.textContent.split(':')[0].replace(/\s+/g,' ').trim()})}}
 BP.log.push('pages to brand: '+rows.length);
 for(let i=0;i<rows.length;i+=40){const batch=rows.slice(i,i+40);const files=[];for(const r of batch){r.name=`pn-${r.url.split('/').pop()}-share-v2-${r.lang}.jpg`;try{files.push(new File([await RENDER(r.title,r.lang,r.hero)],r.name,{type:'image/jpeg'}))}catch(e){BP.fail.push(r.url+' render '+e.message)}}
