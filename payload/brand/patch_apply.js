@@ -20,7 +20,7 @@ for(const [u,v] of Object.entries(OPS)){try{
  e.rawCustomCode=b;x.pd.trackingCode.headerCode=h;
  const sv=await fetch(PN.B+'/funnels/builder/autosave/'+pid,{method:'POST',headers:PN.h,body:JSON.stringify({funnelId:x.pd.funnelId,pageData:x.pd,pageVersion:((x.pg.pageVersion??x.pg.sectionVersion)??1)+1,pageType:'live',manualSave:true,integrations:{},meta:x.pg.meta})});
  if(sv.status>=300)throw new Error('save '+sv.status);
- const c=await PN.load(pid);if(PN.cc(c.pd)[0].extra.customCode.value.rawCustomCode!==b||c.pd.trackingCode.headerCode!==h)throw new Error('readback');
+ let rb=false;for(let k=0;k<4&&!rb;k++){if(k)await new Promise(r=>setTimeout(r,2000));const c=await PN.load(pid);rb=PN.cc(c.pd)[0].extra.customCode.value.rawCustomCode===b&&c.pd.trackingCode.headerCode===h}if(!rb)throw new Error('readback');
  PR.ok.push(u)}catch(err){PR.fail.push(u+': '+err.message)}}
 }catch(err){PR.fail.push('FATAL '+err.message)}PR.done=true};
 'patch_apply loaded'
