@@ -15,6 +15,7 @@ for(const [u,v] of Object.entries(OPS)){try{
    if(o.n!=null&&c!==o.n){bad.push('count '+c+'/'+o.n+':'+o.b.slice(0,40));continue}
    h=h.split(o.b).join(o.a);b=b.split(o.b).join(o.a);md=md.split(o.b).join(o.a);continue}
   const t=o.s==='head'?h:b;const c=cnt(t,o.b);
+  if(c===0&&o.p){const k=t.split(o.p).length-1;if(k===0)continue;if(k>1){bad.push('prefix x'+k+':'+o.p.slice(0,40));continue}const i0=t.indexOf(o.p),i1=t.indexOf('-->',i0);if(i1<0||t.slice(i0+4,i1).includes('<!--')){bad.push('prefix cut:'+o.p.slice(0,40));continue}const r=t.slice(0,i0)+t.slice(i1+3);if(o.s==='head')h=r;else b=r;continue}
   if(c===0){if(o.a&&t.includes(o.a))continue;bad.push('miss:'+o.b.slice(0,50));continue}
   if(o.n!=null&&c!==o.n){bad.push('count '+c+'/'+o.n+':'+o.b.slice(0,40));continue}
   const r=t.split(o.b).join(o.a);if(o.s==='head')h=r;else b=r}
