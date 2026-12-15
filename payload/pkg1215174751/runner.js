@@ -2,7 +2,7 @@
 // eval(localStorage.getItem('__pnapi')); eval(localStorage.getItem('__pnrun')); window.PK={...}; RUN(); then poll JSON.stringify(R)
 window.R={log:[],img:{},done:false};
 window.RUN=async function(){
- const F='rYImd91r9gpyfCxntYlb',L='eKzZk8S6vJRXsaBPIo6N',U='AdMcOirD1Y7GvJ73ujrk';
+ const M='rYImd91r9gpyfCxntYlb',F=window.PKF||M,L='eKzZk8S6vJRXsaBPIo6N',U='AdMcOirD1Y7GvJ73ujrk';
  const SRC={en:'8864e80b-a45f-4718-b2b6-b24a2993fb9d',es:'37f6370d-c694-4a38-9a9c-ec2bba73d606',nl:'4efd5da7-3a1b-4d9c-a242-c452a4754b59'};
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  try{
@@ -24,7 +24,7 @@ window.RUN=async function(){
  const steps=async()=>{const st=await (await of(PN.B+'/funnels/funnel/fetch/'+F+'?locationId='+L,{headers:PN.h})).json();return (st.data||st).steps||st.steps};
  const nm={en:'Berlin (Clone)',es:'ES Berlin (Clone)',nl:'NL Berlin (Clone)'};
  const need={en:0,es:0,nl:0}; Object.values(P).forEach(p=>need[p.lang]++);
- let S=await steps(); for(const l in need){let have=S.filter(s=>s.name===nm[l]).length; for(;have<need[l];have++){await of(PN.B+'/funnels/funnel/clone-funnel-step/',{method:'POST',headers:PN.h,body:JSON.stringify({stepId:SRC[l],funnelId:F,funnels:[F],locationId:L,userId:U})})}}
+ let S=await steps(); for(const l in need){let have=S.filter(s=>s.name===nm[l]).length; for(;have<need[l];have++){await of(PN.B+'/funnels/funnel/clone-funnel-step/',{method:'POST',headers:PN.h,body:JSON.stringify({stepId:SRC[l],funnelId:M,funnels:[F],locationId:L,userId:U})})}}
  for(let i=0;i<15;i++){S=await steps();if(Object.keys(need).every(l=>S.filter(s=>s.name===nm[l]).length>=need[l]))break;await sleep(2000)} const pool={en:S.filter(s=>s.name===nm.en),es:S.filter(s=>s.name===nm.es),nl:S.filter(s=>s.name===nm.nl)};
  for(const [k,v] of Object.entries(P)){const s=pool[v.lang].shift();const pid=s.pages[0].id||s.pages[0]._id||s.pages[0];const r=[];
   try{const body=sub(v.body),head=sub(v.head),meta=JSON.parse(sub(JSON.stringify(v.meta)));
