@@ -1,0 +1,279 @@
+<!-- PN court finder v1.2 site-wide (26 Nov 2026, v1.1 + phone-width fix): runs on any hub with .pn-dir sections; EN/ES/NL; map pins follow filters. All clubs stay in the HTML. -->
+<style id="pn-finder-v11">
+.prx .art .pn-fd{width:min(1180px,calc(100vw - 32px));margin:44px 0 24px calc(50% - min(590px,50vw - 16px));font-family:Manrope,system-ui,-apple-system,sans-serif;color:#0D2B45}
+html body .prx .art .pn-fd [hidden],html body .prx .art .pn-fd .pn-gone{display:none!important}
+.prx .art .pn-fd-bar{position:sticky;top:0;z-index:30;background:#F6F4F1;border-bottom:1px solid #E2DDD5;padding:14px 0 12px;display:grid;gap:12px}
+.prx .art .pn-ask{margin:0}
+.prx .art .pn-ask label{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A8552F;margin:0 0 6px}
+.prx .art .pn-ask-row{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid #0D2B45;border-radius:999px;padding:4px 4px 4px 16px}
+.prx .art .pn-ask-row svg{width:18px;height:18px;flex:none;color:#4A5D70}
+.prx .art .pn-ask input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;font:500 16px Manrope,system-ui,sans-serif;color:#0D2B45;height:44px;padding:0}
+.prx .art .pn-ask input::placeholder{color:#6B7A89}
+.prx .art .pn-ask button{flex:none;height:44px;padding:0 20px;border:0;border-radius:999px;background:#0D2B45;color:#fff;font:700 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.prx .art .pn-ask-row:focus-within{box-shadow:0 0 0 3px rgba(168,85,47,.25)}
+.prx .art .pn-fl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prx .art .pn-fl .pn-lb{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A8552F;margin-right:4px}
+.prx .art .pn-fl .pn-sp{flex:1 1 0}
+.prx .art .pn-ch{height:40px;padding:0 15px;border-radius:999px;border:1px solid #D5CEC2;background:#fff;color:#0D2B45;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.prx .art .pn-ch:hover{border-color:#0D2B45}
+.prx .art .pn-ch[aria-pressed="true"]{background:#0D2B45;border-color:#0D2B45;color:#fff;font-weight:700}
+.prx .art .pn-ch small{font-size:12px;font-weight:700;color:#7A8796}
+.prx .art .pn-ch[aria-pressed="true"] small{color:#CFC0A2}
+.prx .art .pn-mapbtn{display:none}
+.prx .art .pn-res{margin:0;font-size:14px;color:#4A5D70;min-height:20px}
+.prx .art .pn-res strong{color:#0D2B45}
+.prx .art .pn-res button{border:0;background:none;padding:0 0 0 8px;font:700 14px Manrope,system-ui,sans-serif;color:#A8552F;text-decoration:underline;cursor:pointer;min-height:24px}
+.prx .art .pn-fd-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start}
+.prx .art .pn-fd-list{min-width:0}
+.prx .art .pn-fd-list>h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:34px 0 6px}
+.prx .art .pn-fd-list>p{font-size:15px;line-height:1.6;color:#4A5D70;margin:0 0 6px}
+.prx .art .pn-fd .pn-dir{width:100%!important;margin:8px 0 8px!important;display:block!important}
+.prx .art .pn-fd .pn-card{display:grid!important;grid-template-columns:60px minmax(0,1fr) auto!important;grid-template-rows:auto auto auto!important;grid-template-areas:"t h a" "t p a" "t d a"!important;column-gap:18px!important;row-gap:3px!important;padding:16px 12px!important;margin:0 -12px!important;background:transparent!important;border:0!important;border-bottom:1px solid #E2DDD5!important;border-radius:8px!important;box-shadow:none!important;transform:none!important}
+.prx .art .pn-fd .pn-card:before{content:none!important}
+.prx .art .pn-fd .pn-card:hover{background:#fff!important}
+.prx .art .pn-fd .pn-tl{grid-area:t;align-self:start;width:60px;height:60px;border-radius:10px;background:#EAE3D7;color:#0D2B45;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.prx .art .pn-fd .pn-big .pn-tl{background:#0D2B45;color:#fff}
+.prx .art .pn-fd .pn-tl b{font:600 27px/1 "Newsreader",Georgia,serif}
+.prx .art .pn-fd .pn-tl span{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.prx .art .pn-fd .pn-card h3{grid-area:h;margin:0!important;font-size:17px!important;line-height:1.3!important}
+.prx .art .pn-fd .pn-card h3 a{min-height:28px!important}
+.prx .art .pn-fd .pn-card .pn-pills{grid-area:p;display:flex!important;flex-wrap:wrap;gap:6px;margin:0!important;padding:0!important;list-style:none}
+.prx .art .pn-fd .pn-card .pn-pills li{margin:0!important;padding:3px 9px!important;border:0!important;border-radius:999px!important;background:#EFEAE2!important;font-size:12px!important;font-weight:700!important;color:#33475B!important;display:inline-flex;align-items:center;gap:5px}
+.prx .art .pn-fd .pn-card .pn-pills li svg{width:12px;height:12px}
+.prx .art .pn-fd .pn-card .pn-pills li.pn-cv{background:#F3E3D9!important;color:#7E3E21!important}
+.prx .art .pn-fd .pn-card .pn-pills li.pn-cn{display:none!important}
+.prx .art .pn-fd .pn-card .ds{grid-area:d;margin:3px 0 0!important;padding:0!important;border:0!important;font-size:14.5px!important;line-height:1.5!important;color:#4A5D70!important;align-self:start!important}
+.prx .art .pn-fd .pn-card .pn-acts{grid-area:a;align-self:center!important;display:flex!important;gap:8px;flex-wrap:nowrap;margin:0!important;padding:0!important;border:0!important}
+.prx .art .pn-fd .pn-acts a{height:44px;min-width:44px;box-sizing:border-box;padding:0 12px;border:1px solid #E2DDD5;border-radius:999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:600;color:#0D2B45!important;text-decoration:none!important;white-space:nowrap}
+.prx .art .pn-fd .pn-acts a:hover{border-color:#0D2B45}
+.prx .art .pn-fd .pn-acts a svg{width:16px;height:16px}
+.prx .art .pn-fd .pn-acts a.bk{background:#0D2B45;border-color:#0D2B45;color:#fff!important;font-weight:700;padding:0 18px}
+.prx .art .pn-fd .pn-acts a.pn-ic{padding:0}
+.prx .art .pn-fd .pn-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.prx .art .pn-fd-map{position:sticky;top:0;align-self:start}
+.prx .art .pn-fd-map h2{font-size:13px!important;font-family:Manrope,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:.08em;text-transform:uppercase;color:#A8552F;margin:18px 0 8px!important}
+.prx .art .pn-fd-map .pn-mapnote{font-size:13px!important;margin:0 0 10px!important}
+.prx .art .pn-fd-map .pn-map{width:100%!important;margin:0!important;height:calc(100vh - 260px)!important;min-height:380px;max-height:720px;border-radius:14px!important}
+@media (min-width:900px){
+.prx .art .pn-fd-bar{grid-template-columns:minmax(0,640px) auto;justify-content:start;column-gap:16px;grid-template-areas:"q f" "a a" "r r"}
+.prx .art .pn-fd-bar .pn-ask{grid-area:q}
+.prx .art .pn-fd-bar .pn-areas{grid-area:a}
+.prx .art .pn-fd-bar .pn-tg{grid-area:f;align-self:end;padding-bottom:6px}
+.prx .art .pn-fd-bar .pn-res{grid-area:r}
+}
+@media (max-width:899px){
+.prx .art .pn-fd-bar{grid-template-columns:minmax(0,1fr)}
+.prx .art .pn-fd-bar>*,.prx .art .pn-ask,.prx .art .pn-ask-row{min-width:0;max-width:100%}
+.prx .art .pn-ask label{overflow-wrap:anywhere}
+.prx .art .pn-fd-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.prx .art .pn-fd-map{display:none;position:static}
+.prx .art .pn-fd.pn-showmap .pn-fd-map{display:block}
+.prx .art .pn-fd.pn-showmap .pn-fd-list{display:none}
+.prx .art .pn-fd-map .pn-map{height:70vh!important;min-height:320px}
+.prx .art .pn-mapbtn{display:inline-flex}
+.prx .art .pn-fl.pn-areas{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+.prx .art .pn-fl.pn-areas::-webkit-scrollbar{display:none}
+.prx .art .pn-fl.pn-areas .pn-lb{display:none}
+.prx .art .pn-fl .pn-sp{display:none}
+.prx .art .pn-fd .pn-card{grid-template-columns:52px minmax(0,1fr)!important;grid-template-areas:"t h" "t p" "d d" "a a"!important;column-gap:14px!important;padding:14px 0!important;margin:0!important;border-radius:0!important}
+.prx .art .pn-fd .pn-tl{width:52px;height:52px}
+.prx .art .pn-fd .pn-tl b{font-size:23px}
+.prx .art .pn-fd .pn-card .ds{margin-top:8px!important}
+.prx .art .pn-fd .pn-card .pn-acts{margin-top:10px!important}
+.prx .art .pn-fd .pn-acts a.bk{flex:1 1 auto}
+.prx .art .pn-ask button{padding:0 16px}
+.prx .art .pn-fd-bar{position:static}
+}
+</style>
+<script id="pn-finder-v11-js">
+(function(){
+  if(window.__pnFd11)return;window.__pnFd11=1;
+  var LANG=((document.documentElement.lang||"en").slice(0,2)||"en").toLowerCase();
+  if(/^\/es(\/|$)/.test(location.pathname))LANG="es";else if(/^\/nl(\/|$)/.test(location.pathname))LANG="nl";
+  var T={
+    en:{ask:"Ask PadelNav",go:"Search",stay:"Staying in",all:"All",cv:"Covered or indoor",big:"8+ courts",map:"Map",list:"List",club:"club",clubs:"clubs",court:"court",courts:"courts",for:"for",clear:"Clear",showall:"Show all clubs",none:"No clubs match that.",tryq:"Try an area name, or “covered”.",pin:"Tap a pin to jump to the club.",find:"Find a court in",area:"Area",eg:function(a){return "covered courts near "+a}},
+    es:{ask:"Pregunta a PadelNav",go:"Buscar",stay:"Zona",all:"Todas",cv:"Cubiertas o interiores",big:"8+ pistas",map:"Mapa",list:"Lista",club:"club",clubs:"clubes",court:"pista",courts:"pistas",for:"para",clear:"Borrar",showall:"Ver todos los clubes",none:"Ningún club coincide.",tryq:"Prueba con una zona, o “cubiertas”.",pin:"Toca un punto para ir al club.",find:"Encuentra pista en",area:"Zona",eg:function(a){return "pistas cubiertas en "+a}},
+    nl:{ask:"Vraag het PadelNav",go:"Zoeken",stay:"Gebied",all:"Alle",cv:"Overdekt of binnen",big:"8+ banen",map:"Kaart",list:"Lijst",club:"club",clubs:"clubs",court:"baan",courts:"banen",for:"voor",clear:"Wissen",showall:"Toon alle clubs",none:"Geen clubs gevonden.",tryq:"Probeer een gebied, of “overdekt”.",pin:"Tik op een punt om naar de club te gaan.",find:"Vind een baan in",area:"Gebied",eg:function(a){return "overdekte banen in "+a}}
+  }[LANG]||null;
+  if(!T)return;
+  /* Hand-tuned chip labels where the generic shortening reads badly */
+  var OVR={"Santa Ponsa, Magaluf and Calvià":"South-west","Alcúdia, Pollença and the north":"North","Manacor, Cala Millor and the east":"East","The south: Llucmajor to Cala d'Or":"South"};
+  function norm(s){return (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function short(name,used){
+    if(OVR[name])return OVR[name];
+    var s=name.replace(/^(Padel|Pádel) (in|en) /,"");
+    if(s.length<=24)return s;
+    var c=s.indexOf(":");
+    if(c>2&&c<=24){var head=s.slice(0,c).trim();if(!used[head])return head}
+    var parts=s.replace(/^[^:]{0,24}:\s*/,"").split(/,\s*|\s+(?:and|y|en|to|a)\s+/);
+    var out=parts[0];
+    if(parts[1]&&(out+", "+parts[1]).length<=24)out+=", "+parts[1];
+    return out;
+  }
+  var COURTW="courts?|pistas?|banen|baan|singlebaan|singlebanen";
+  var KINDW="indoor|outdoor|covered|roofed|semi-covered|interiores?|exteriores?|cubiertas?|con techo|binnen|buiten|overkapt|overdekt";
+  var RE_MAIN=new RegExp("^(\\d+)\\s+(?:indoor\\s+|covered\\s+)?(?:"+COURTW+")$","i");
+  var RE_SING=new RegExp("^(\\d+)\\s+singles?\\s+courts?$","i");
+  var RE_SEG=new RegExp("^(\\d+)\\s+(?:"+KINDW+")(?:\\s+(?:"+COURTW+"))?$","i");
+  var RE_SOON=/^(coming soon|pr[oó]ximamente|binnenkort open|opening(?! hours| date passed| niet)|apertura en|opent in)/i;
+  var RE_CV=/\b(indoor|covered|roofed|semi-covered|interior|interiores|cubiertas?|con techo|binnen|overkapt|overdekt)\b/i;
+  function run(){
+    var art=document.querySelector(".prx .art");
+    if(!art||art.querySelector(".pn-fd"))return;
+    var dirs=[].slice.call(art.querySelectorAll(".pn-dir"));
+    if(!dirs.length)return;
+    var h1=document.querySelector("h1"),place="";
+    if(h1){var m0=h1.textContent.replace(/\s+/g," ").match(/^(?:Padel|Pádel)\s+(?:in|on|en)\s+(?:the\s+|la\s+|el\s+)?([^:]+)/i);if(m0)place=m0[1].trim()}
+    var groups=[],used={};
+    dirs.forEach(function(d){
+      var h=d.previousElementSibling;while(h&&h.tagName!=="H2")h=h.previousElementSibling;
+      if(!h)return;
+      var nodes=[],n=h;while(n){nodes.push(n);if(n===d)break;n=n.nextElementSibling}
+      var name=h.textContent.replace(/\s+/g," ").trim(),label=short(name,used);
+      used[label]=1;
+      groups.push({h:h,d:d,nodes:nodes,name:name,label:label,cards:[]});
+    });
+    if(!groups.length)return;
+    var cnt={};groups.forEach(function(g){cnt[g.label]=(cnt[g.label]||0)+1});
+    groups.forEach(function(g){if(cnt[g.label]>1)g.label=g.name.replace(/^(Padel|Pádel) (in|en) /,"")});
+    groups.forEach(function(g){
+      [].slice.call(g.d.querySelectorAll(".pn-card")).forEach(function(el){
+        var main=null,seg=null,sing=null,cv=false,soon=false;
+        [].slice.call(el.querySelectorAll(".pn-pills li")).forEach(function(li){
+          var t=li.textContent.replace(/\s+/g," ").trim(),m;
+          if(RE_SOON.test(t))soon=true;
+          if((m=t.match(RE_MAIN))){if(main===null)main=+m[1];li.classList.add("pn-cn")}
+          else if((m=t.match(RE_SING))){sing=(sing||0)+(+m[1])}
+          else{
+            var ps=t.split(/\s*,\s*/),sum=0,ok=ps.length>0;
+            ps.forEach(function(p){var mm=p.match(RE_SEG);if(mm)sum+=+mm[1];else ok=false});
+            if(ok&&seg===null)seg=sum;
+          }
+          if(RE_CV.test(t)&&!/^(outdoor|exteriores?|buiten)$/i.test(t)){cv=true;li.classList.add("pn-cv")}
+        });
+        var n=main!==null?main:(seg!==null?seg:sing);
+        var tl=document.createElement("div");tl.className="pn-tl";tl.setAttribute("aria-hidden","true");
+        tl.innerHTML="<b>"+(n===null?"?":n)+"</b><span>"+(n===1?T.court:T.courts)+"</span>";
+        el.insertBefore(tl,el.firstChild);
+        if(n!==null&&n>=8)el.classList.add("pn-big");
+        [].slice.call(el.querySelectorAll(".pn-acts a")).forEach(function(a){
+          var href=a.getAttribute("href")||"";
+          if(/^tel:/.test(href)||/maps\/dir/.test(href)||/google\.[a-z.]+\/maps/.test(href)){
+            var txt=a.textContent.trim();
+            [].slice.call(a.childNodes).forEach(function(c){if(c.nodeType===3&&c.textContent.trim()){var sp=document.createElement("span");sp.className="pn-vh";sp.textContent=c.textContent;a.replaceChild(sp,c)}});
+            a.classList.add("pn-ic");
+            if(!a.getAttribute("aria-label"))a.setAttribute("aria-label",txt+" – "+((el.querySelector("h3")||{}).textContent||"").trim());
+            a.title=txt;
+          }
+        });
+        var h3=el.querySelector("h3");
+        g.cards.push({el:el,op:!soon,n:n||0,cv:cv,name:h3?h3.textContent.replace(/\s+/g," ").trim():"",t:norm(el.textContent+" "+g.name)});
+      });
+    });
+    var all=[];groups.forEach(function(g){all=all.concat(g.cards)});
+    if(!all.length)return;
+    var fd=document.createElement("section");fd.className="pn-fd";fd.setAttribute("aria-label",T.find+" "+(place||""));
+    var chips='<button type="button" class="pn-ch" data-a="all" aria-pressed="true">'+T.all+' <small>'+all.filter(function(c){return c.op}).length+'</small></button>';
+    groups.forEach(function(g,i){chips+='<button type="button" class="pn-ch" data-a="'+i+'" aria-pressed="false" title="'+esc(g.name)+'">'+esc(g.label)+' <small>'+g.cards.filter(function(c){return c.op}).length+'</small></button>'});
+    var egA=groups[0].label.split(/,\s*/)[0];
+    fd.innerHTML='<div class="pn-fd-bar">'+
+      '<form class="pn-ask" role="search"><label for="pn-q">'+T.ask+'</label><div class="pn-ask-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input id="pn-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(T.eg(egA))+'"><button type="submit">'+T.go+'</button></div></form>'+
+      '<div class="pn-fl pn-areas" role="group" aria-label="'+T.area+'"><span class="pn-lb">'+T.stay+'</span>'+chips+'</div>'+
+      '<div class="pn-fl pn-tg"><button type="button" class="pn-ch" data-f="cv" aria-pressed="false">'+T.cv+'</button><button type="button" class="pn-ch" data-f="big" aria-pressed="false">'+T.big+'</button><span class="pn-sp"></span><button type="button" class="pn-ch pn-mapbtn" aria-pressed="false">'+T.map+'</button></div>'+
+      '<p class="pn-res" aria-live="polite"></p></div>'+
+      '<div class="pn-fd-grid"><div class="pn-fd-list"></div><aside class="pn-fd-map" aria-label="'+T.map+'"></aside></div>';
+    groups[0].h.parentNode.insertBefore(fd,groups[0].h);
+    var list=fd.querySelector(".pn-fd-list");
+    groups.forEach(function(g){g.nodes.forEach(function(n){list.appendChild(n)})});
+    var map=document.getElementById("pn-map"),aside=fd.querySelector(".pn-fd-map");
+    if(map){
+      var note=map.previousElementSibling,mh=note&&note.previousElementSibling;
+      if(note&&note.tagName==="H2"){mh=note;note=null}
+      if(mh&&mh.tagName==="H2")aside.appendChild(mh);
+      if(note&&note.classList.contains("pn-mapnote")){note.textContent=T.pin;aside.appendChild(note)}
+      aside.appendChild(map);
+    }else{aside.parentNode.removeChild(aside);aside=null;fd.querySelector(".pn-fd-grid").style.gridTemplateColumns="minmax(0,1fr)"}
+    var bar=fd.querySelector(".pn-fd-bar");
+    function topFix(){var h=bar.offsetHeight;if(aside)aside.style.top=(h+12)+"px";all.forEach(function(c){c.el.style.scrollMarginTop=(h+12)+"px"})}
+    topFix();window.addEventListener("resize",topFix);
+    setTimeout(function(){window.dispatchEvent(new Event("resize"))},300);
+    /* Map pins follow the filters */
+    var LM=null,vis={};
+    function pins(){
+      var Lf=window.L;if(!LM||!Lf)return;
+      var b=[];
+      LM.eachLayer(function(l){
+        if(!(l instanceof Lf.Marker))return;
+        var on=vis[l.options.title]!==false;
+        var ic=l._icon;if(ic)ic.style.display=on?"":"none";
+        if(on)b.push(l.getLatLng());
+      });
+      if(b.length&&filtered())LM.fitBounds(b,{padding:[28,28],maxZoom:14});
+      else if(b.length&&LM.__pnAll)LM.fitBounds(LM.__pnAll,{padding:[28,28]});
+    }
+    function hook(Lv){try{if(Lv&&Lv.Map&&Lv.Map.addInitHook&&!Lv.__pnHook){Lv.__pnHook=1;Lv.Map.addInitHook(function(){var me=this;if(map&&me._container===map){LM=me;me.whenReady(function(){setTimeout(function(){var b=[];me.eachLayer(function(l){if(l instanceof Lv.Marker)b.push(l.getLatLng())});me.__pnAll=b;pins()},400)})}})}}catch(e){}}
+    if(window.L)hook(window.L);
+    else{try{var _L;Object.defineProperty(window,"L",{configurable:true,get:function(){return _L},set:function(v){_L=v;hook(v)}})}catch(e){}}
+    var st={a:"all",cv:false,big:false,q:""};
+    function filtered(){return st.a!=="all"||st.cv||st.big||!!st.q.trim()}
+    var STOP=("a an and any are at best book booking can club clubs court courts do find for good have i im in is it me my near nearby of on or padel play playing please show some stay staying the there to want what where which with you "+
+      "al algo alguna alguno buena buenas busco cerca club clubes como con cual de del donde el en es esta hay jugar la las los mas me mi para pista pistas por que quiero reservar un una y o "+
+      "bij de den die een en het hier ik in is jij met mijn of op spelen te van voor waar wil baan banen buurt").split(" ");
+    var COV=/^(covered|cover|indoor|indoors|roof|roofed|rain|raining|rainy|wet|hot|heat|shade|shaded|inside|winter|cubierta|cubiertas|cubierto|cubiertos|interior|interiores|techo|techada|techadas|lluvia|llueve|calor|sombra|invierno|overdekt|overkapt|binnen|regen|indoorbaan|winter)$/;
+    var BIG=/^(big|bigger|biggest|large|larger|largest|lots|many|most|grande|grandes|muchas|muchos|groot|grote|veel)$/;
+    var PW=norm(place).split(/\s+/);
+    function parse(q){
+      var o={cv:false,min:0,w:[]},s=norm(q).replace(/[^a-z0-9+' -]/g," ");
+      var m=s.match(/(\d+)\s*\+?\s*(courts?|pistas?|banen)/);if(m){o.min=+m[1];s=s.replace(m[0]," ")}
+      s.split(/\s+/).forEach(function(w){
+        w=w.replace(/'s$/,"").replace(/^'+|'+$/g,"");
+        if(!w||STOP.indexOf(w)>-1||PW.indexOf(w)>-1||w==="majorca")return;
+        if(COV.test(w)){o.cv=true;return}
+        if(BIG.test(w)){o.min=Math.max(o.min,8);return}
+        if(LANG==="en"&&w.length>4&&/s$/.test(w))w=w.slice(0,-1);
+        o.w.push(w);
+      });
+      return o;
+    }
+    var res=fd.querySelector(".pn-res");
+    function apply(){
+      var q=parse(st.q),shown=0,courts=0,sh=0;vis={};
+      groups.forEach(function(g,i){
+        var v=0;
+        g.cards.forEach(function(c){
+          var ok=(st.a==="all"||+st.a===i)&&(!st.cv||c.cv)&&(!st.big||c.n>=8)&&(!q.cv||c.cv)&&c.n>=q.min&&q.w.every(function(w){return c.t.indexOf(w)>-1});
+          c.el.classList.toggle("pn-gone",!ok);
+          if(c.name)vis[c.name]=(vis[c.name]===true)||ok;
+          if(ok){v++;sh++;if(c.op){shown++;courts+=c.n}}
+        });
+        g.nodes.forEach(function(n){if(n.tagName!=="STYLE"&&n.tagName!=="SCRIPT")n.classList.toggle("pn-gone",v===0)});
+      });
+      var f=filtered();
+      if(!sh){res.innerHTML="<strong>"+T.none+"</strong> "+T.tryq+" <button type=\"button\" data-clear>"+T.showall+"</button>"}
+      else{res.innerHTML="<strong>"+shown+" "+(shown===1?T.club:T.clubs)+"</strong>, "+courts+" "+(courts===1?T.court:T.courts)+(st.q.trim()?" "+T.for+" &ldquo;"+esc(st.q.trim())+"&rdquo;":"")+(f?" <button type=\"button\" data-clear>"+T.clear+"</button>":"")}
+      topFix();pins();
+    }
+    fd.addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b||!fd.contains(b))return;
+      if(b.hasAttribute("data-clear")){st={a:"all",cv:false,big:false,q:""};fd.querySelector("#pn-q").value="";sync();apply();return}
+      if(b.classList.contains("pn-mapbtn")){var on=!fd.classList.contains("pn-showmap");fd.classList.toggle("pn-showmap",on);b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?T.list:T.map;setTimeout(function(){window.dispatchEvent(new Event("resize"));if(LM){LM.invalidateSize();pins()}},60);return}
+      if(b.hasAttribute("data-a")){st.a=b.getAttribute("data-a");sync();apply();return}
+      if(b.hasAttribute("data-f")){var f=b.getAttribute("data-f");st[f]=!st[f];sync();apply()}
+    });
+    function sync(){[].slice.call(fd.querySelectorAll("[data-a]")).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-a")===st.a?"true":"false")});[].slice.call(fd.querySelectorAll("[data-f]")).forEach(function(b){b.setAttribute("aria-pressed",st[b.getAttribute("data-f")]?"true":"false")})}
+    var form=fd.querySelector(".pn-ask"),inp=fd.querySelector("#pn-q"),tmr;
+    form.addEventListener("submit",function(e){e.preventDefault();st.q=inp.value;apply();if(window.innerWidth<900)fd.querySelector(".pn-fd-list").scrollIntoView({behavior:"smooth"})});
+    inp.addEventListener("input",function(){clearTimeout(tmr);tmr=setTimeout(function(){st.q=inp.value;apply()},180)});
+    apply();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+})();
+</script>
+<!-- PadelNav club-owner line v1.3, 1 Dec 2026: adds "Run this club? Update your details" under each club card. -->
+<style>div.prx .pn-card .pn-own{grid-column:1/-1;width:100%;margin:2px 0 0;text-align:right;font-size:13px;line-height:1.4;color:#4A5D70}div.prx .pn-card .pn-own a{color:#4A5D70;font-weight:500;text-decoration:underline;text-underline-offset:2px}div.prx .pn-card .pn-own a:hover{color:#0D2B45}@media (max-width:860px){div.prx .pn-card .pn-own a{display:inline-flex;align-items:center;min-height:44px}}@media (min-width:1200px){div.prx .pn-card .pn-src+.pn-own{grid-column:3/4;width:auto;margin:6px 0 0;align-self:end}}</style>
+<script>(function(){var B='https://clubs.padelnav.com/',T={en:['Run this club? ','Update your details'],es:['¿Gestionas este club? ','Actualiza tus datos'],nl:['Beheer je deze club? ','Werk je gegevens bij']};function run(){var g=location.pathname.replace(/^\/+|\/+$/g,''),l=(g.match(/^(es|nl)(\/|$)/)||[])[1]||'en',t=T[l],cs=(!g||g==='es'||g==='nl')?[]:document.querySelectorAll('.pn-card');for(var i=0;i<cs.length;i++){var c=cs[i];if(c.querySelector('.pn-own'))continue;var h=c.querySelector('h3');if(!h)continue;var n=(h.textContent||'').replace(/\s+/g,' ').trim();if(!n)continue;var p=document.createElement('p');p.className='pn-own';var a=document.createElement('a');a.href=B+'?club='+encodeURIComponent(n)+'&guide='+encodeURIComponent(g);a.rel='nofollow';a.textContent=t[1];p.appendChild(document.createTextNode(t[0]));p.appendChild(a);c.appendChild(p)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,1500)})();</script>
+<!-- PadelNav card layout fix v1.0 (1 Dec 2026): button rows wrap, tablet 900-1199px stacks buttons under the text, no sideways scroll on phones -->
+<style id="pn-card-fix-v1">div.prx .art .pn-fd .pn-card .pn-acts{flex-wrap:wrap!important}@media (max-width:899px){div.prx .art .pn-fd{overflow-x:clip}}@media (min-width:900px) and (max-width:1199px){div.prx .art .pn-fd .pn-card{grid-template-columns:60px minmax(0,1fr)!important;grid-template-areas:"t h" "t p" "t d" "t a"!important}div.prx .art .pn-fd .pn-card .pn-acts{justify-self:start;margin-top:10px!important}div.prx .art .pn-fd .pn-card .pn-src,div.prx .art .pn-fd .pn-card .pn-own{grid-column:2/-1}div.prx .art .pn-fd .pn-card .pn-own{text-align:left}}@media (min-width:1200px){div.prx .art .pn-fd .pn-card .pn-acts{justify-content:flex-end;max-width:364px}}</style>
+<style id="pn-card-row-v2">@media (min-width:1200px){div.prx .art .pn-fd .pn-card{grid-template-columns:60px minmax(0,1fr)!important;grid-template-areas:"t h" "t p" "t d" "t a"!important}div.prx .art .pn-fd .pn-card .pn-acts{justify-self:start!important;justify-content:flex-start!important;max-width:none!important;margin-top:10px!important}div.prx .art .pn-fd .pn-card .pn-src,div.prx .art .pn-fd .pn-card .pn-own{grid-column:2/-1!important;width:auto!important}div.prx .art .pn-fd .pn-card .pn-own{text-align:left!important;align-self:start!important}}div.prx .art .pn-fd .pn-card .pn-src,div.prx .art .pn-fd .pn-card .ds{text-wrap:pretty}</style>
+<style id="pn-hero-table-fix-v1">div.prx .hfig img{height:auto!important}div.prx .art table th,div.prx .art table td{overflow-wrap:anywhere}</style>
