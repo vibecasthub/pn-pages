@@ -1,0 +1,163 @@
+<meta name="p:domain_verify" content="e63b5d9cc6c53eae8d0f3fbcf9c696d2"/>
+<meta name="google-site-verification" content="K8Ow9B0riZiHpCgltC7vrjYudQzpG_gHra2lC9eFpr4" />
+<meta name="msvalidate.01" content="75F82024CF9A5D673311EC76BA681E70" />
+<!-- PadelNav (padelnav.com) GA4 consent-first v1.3, installed 19 Nov 2026. GA4 property PadelNav, stream padelnav.com, measurement ID G-NFNW41P55Q. Copy of the 12 Nov 2026 v1.3 template. Replaces v1.2. Same rules as v1.2, plus:
+     - GHL draws no cookie banner on blog pages, on sites whose banner is turned off (dannysavage.com),
+       or outside the banner's region (theproductladder.com is set to EU/UK only).
+       v1.2 then loaded GA after 8 s for everyone. v1.3 shows its own small consent bar instead,
+       unless MODE allows loading where no consent is needed.
+     - The choice is saved in the same "cookie-config" cookie GHL uses (all / essential), so a choice
+       made on the site carries over to the blog on the same domain, and the other way round.
+     MODE: "ask"    = never load GA without a choice (Padel Stays, dannysavage.com).
+           "non-eu" = if no GHL banner appears and the visitor's time zone is outside Europe, load
+                      (matches theproductladder.com's EU/UK-only banner); otherwise ask.
+     Set ID, MODE and PRIVACY below. -->
+<script>
+(function(){
+  var ID='G-NFNW41P55Q', MODE='ask', PRIVACY='https://padelstays.com/privacy';
+  var loaded=false, sawBanner=false, waited=0, ownShown=false;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+  function load(){
+    if(loaded)return; loaded=true;
+    var s=document.createElement('script'); s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+    (document.head||document.documentElement).appendChild(s);
+    gtag('js',new Date()); gtag('config',ID);
+  }
+  function choice(){
+    var m=document.cookie.match(/(?:^|;\s*)cookie-config=([^;]*)/);
+    return m?decodeURIComponent(m[1]).toLowerCase():null;
+  }
+  function setChoice(v){
+    document.cookie='cookie-config='+v+';path=/;max-age='+(180*24*3600)+';SameSite=Lax'+(location.protocol==='https:'?';Secure':'');
+  }
+  function allowed(c){ return c==='all' || /analytic|statistic|performance/.test(c||''); }
+  function ghlBanner(){
+    var b=document.querySelector('.hl-cookie-consent-banner');
+    if(!b)return false;
+    var st=getComputedStyle(b);
+    return st.display!=='none' && st.visibility!=='hidden' && b.getClientRects().length>0;
+  }
+  function inEurope(){
+    try{
+      var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+      return /^Europe\//.test(tz) || /^(Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)|Africa\/Ceuta|Asia\/Nicosia)$/.test(tz);
+    }catch(e){ return true; }
+  }
+  function ownBar(){
+    if(ownShown||!document.body)return; ownShown=true;
+    var d=document.createElement('div');
+    d.setAttribute('role','dialog'); d.setAttribute('aria-label','Cookie choice');
+    d.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#111;border:1px solid #ddd;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.15);padding:16px 18px;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-wrap:wrap;gap:12px;align-items:center';
+    d.innerHTML='<p style="margin:0;flex:1 1 280px">We use essential cookies to run this site. With your OK we also use Google Analytics to see which pages help. <a href="'+PRIVACY+'" style="color:inherit;text-decoration:underline">Privacy</a></p>'+
+      '<div style="display:flex;gap:8px"><button type="button" data-c="essential" style="font:inherit;padding:8px 14px;min-height:44px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#111;cursor:pointer">Accept essential</button>'+
+      '<button type="button" data-c="all" style="font:inherit;padding:8px 14px;min-height:44px;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer">Accept all</button></div>';
+    d.addEventListener('click',function(e){
+      var c=e.target&&e.target.getAttribute&&e.target.getAttribute('data-c'); if(!c)return;
+      setChoice(c); d.remove(); if(c==='all') load();
+    });
+    document.body.appendChild(d);
+  }
+  function tick(){
+    if(loaded)return;
+    var c=choice();
+    if(c!==null){ if(allowed(c)) load(); var o=document.querySelector('[aria-label="Cookie choice"]'); if(o&&!allowed(c)) o.remove(); return; }
+    if(ghlBanner()) sawBanner=true;
+    else if(!sawBanner && waited>=4000){
+      if(MODE==='non-eu' && !inEurope()){ load(); return; }
+      ownBar();
+    }
+    waited+=400; setTimeout(tick,400);
+  }
+  tick();
+})();
+</script>
+<!-- 24 Nov 2026: consent buttons and guide table links 44px tall on phones. -->
+<style>@media (max-width:860px){div.prx .art td a{display:inline-flex;align-items:center;min-height:44px}}</style>
+<!-- pn-hub-signature-v1.1 (24 Nov 2026; v1.1: cards numbered when the club name is a link, not by id, because the hub maps add ids after load): Site Signature v1.0 layer for PadelNav hub pages (/ibiza /girona /mallorca /costa-del-sol /miami /dubai), matching homepage v4.0: Newsreader serif headings, area headings with a heavy ink rule, club cards become a numbered ruled directory. Scoped to .ph and .art so the homepage block is untouched. Goes in website Settings > Head tracking code as ONE block. Rollback: delete this block. -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<style id="pn-hub-signature-v1.1">
+div.prx .ph h1,div.prx .art h2,div.prx .art h3{font-family:"Newsreader",Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em;text-wrap:balance}
+div.prx .ph h1{font-size:clamp(40px,5.4vw,64px)!important;line-height:1.02!important;letter-spacing:-.02em}
+div.prx .art>h2{font-size:clamp(28px,3.4vw,40px)!important;line-height:1.1!important;border-top:2px solid #0D2B45;padding-top:20px;margin-top:56px}
+div.prx .art .gl h2{font-size:22px!important;border:0;padding:0;margin-top:0}
+div.prx .art>h3{font-size:22px!important}
+div.prx .pn-dir{counter-reset:c}
+div.prx .pn-dir .pn-card{counter-increment:c;position:relative;background:none!important;border:0!important;border-bottom:1px solid #E2DDD5!important;border-radius:0!important;box-shadow:none!important;padding:20px 0 20px 56px!important}
+div.prx .pn-dir .pn-card:not(:has(h3 a)){counter-increment:none}div.prx .pn-dir .pn-card:has(h3 a):before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:18px;font-family:"Newsreader",Georgia,serif;font-size:30px;line-height:1;color:#A8552F}
+div.prx .pn-dir .pn-card h3{font-size:24px!important}
+@media (max-width:640px){div.prx .pn-dir .pn-card{padding-left:44px!important}div.prx .pn-dir .pn-card:before{font-size:24px}}
+</style>
+<!-- PadelNav language switcher + first-visit language default v1.1 (24 Nov 2026).
+WHERE: site-wide head code (Settings > Website head tracking), ONCE, after the consent block. Not per page.
+HOW IT WORKS:
+- Reads the page's own <link rel="alternate" hreflang="..."> tags (put in each page's head code). No hreflang tags = no switcher, no redirect.
+- Draws an EN · ES · NL pill fixed top-right (desktop and mobile). Only languages that exist for this page appear.
+- First visit only: if the browser language is Spanish or Dutch and this English page has that version, sends the visitor there once.
+  Uses BROWSER language, not IP (a Brit on holiday in Spain keeps English). Danny can overrule: see PN_Lang_Notes_v1.0.md.
+- A tap on the switcher is remembered (localStorage pn_lang) and always wins. Bots, crawlers, PageSpeed and headless browsers are never redirected.
+CHANGELOG: v1.1 GHL adds page-head <link> tags client-side, after this script runs: now re-checks for hreflang links for up to 8s (and on load) before drawing or redirecting. v1.0 first version. -->
+<style>
+#pn-lang{position:fixed;top:10px;right:10px;z-index:2147483000;display:flex;align-items:center;gap:2px;padding:3px;background:#fff;border:1px solid #D6D3D1;border-radius:999px;box-shadow:0 2px 10px rgba(13,43,69,.18);font:700 14px/1 Manrope,Inter,system-ui,sans-serif}
+#pn-lang a,#pn-lang span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 8px;border-radius:999px;color:#0D2B45;text-decoration:none;letter-spacing:.04em}
+#pn-lang a:hover,#pn-lang a:focus-visible{background:#EEF2F5;text-decoration:underline;outline:2px solid #0D2B45;outline-offset:-2px}
+#pn-lang span[aria-current]{background:#0D2B45;color:#fff}
+#pn-lang .pn-lang-ico{min-width:28px;padding:0 0 0 6px}
+@media (max-width:600px){#pn-lang{top:8px;right:8px;font-size:13px}#pn-lang a,#pn-lang span{min-width:44px;padding:0 6px}#pn-lang .pn-lang-ico{display:none}}
+@media (min-width:861px){html.pn-has-lang div.prx .wrap.nav{padding-right:max(16px,calc(201px - (100vw - 1080px) / 2))}}
+@media print{#pn-lang{display:none}}
+</style>
+<script>
+(function(){
+  var NAMES={en:'English',es:'Español',nl:'Nederlands'},ORDER=['en','es','nl'],KEY='pn_lang',SEEN='pn_lang_seen';
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function norm(u){try{var x=new URL(u,location.href);return (x.origin+x.pathname).replace(/\/+$/,'').toLowerCase()}catch(e){return ''}}
+  function alts(){var o={};Array.prototype.forEach.call(document.querySelectorAll('link[rel="alternate"][hreflang]'),function(l){var h=(l.getAttribute('hreflang')||'').toLowerCase().slice(0,2);if(NAMES[h]&&!o[h])o[h]=l.href});return o}
+  function current(a){var here=norm(location.href);for(var k in a){if(norm(a[k])===here)return k}var m=location.pathname.match(/^\/(es|nl)(\/|$)/);return m?m[1]:'en'}
+  var bot=/bot|crawl|spider|slurp|bingpreview|mediapartners|facebookexternalhit|embedly|quora|pinterest|whatsapp|telegram|lighthouse|pagespeed|headless|google-inspectiontool|gtmetrix|preview/i.test(navigator.userAgent||'')||navigator.webdriver;
+  var a,cur,n,done=false;
+  function run(){
+  if(done)return;a=alts();cur=current(a);n=0;for(var k in a)n++;
+  if(n<2)return;done=true;
+  if(cur!=='en'){try{document.documentElement.lang=cur}catch(e){}}
+  if(n>1){document.documentElement.className+=' pn-has-lang'}
+  if(n>1&&!bot){
+    var chosen=store(KEY),seen=store(SEEN);
+    store(SEEN,'1');
+    if(!chosen&&!seen&&cur==='en'){
+      var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
+      for(var i=0;i<langs.length;i++){var l=String(langs[i]).toLowerCase().slice(0,2);if(l==='en')break;if((l==='es'||l==='nl')&&a[l]){location.replace(a[l]+location.hash);return}}
+    }
+  }
+  function draw(){
+    if(n<2||document.getElementById('pn-lang'))return;
+    var nav=document.createElement('nav');nav.id='pn-lang';nav.setAttribute('aria-label','Language / Idioma / Taal');
+    var ico=document.createElement('span');ico.className='pn-lang-ico';ico.setAttribute('aria-hidden','true');ico.textContent='🌐';nav.appendChild(ico);
+    ORDER.forEach(function(k){if(!a[k])return;var e;
+      if(k===cur){e=document.createElement('span');e.setAttribute('aria-current','true')}
+      else{e=document.createElement('a');e.href=a[k];e.hreflang=k;e.lang=k;e.addEventListener('click',function(){store(KEY,k)})}
+      e.textContent=k.toUpperCase();e.title=NAMES[k];nav.appendChild(e)});
+    document.body.appendChild(nav);
+  }
+  if(document.body)draw();else document.addEventListener('DOMContentLoaded',draw);
+  }
+  run();if(!done){var tries=0,iv=setInterval(function(){run();if(done||++tries>40)clearInterval(iv)},200);document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run)}
+})();
+</script>
+<!-- PadelNav Organization schema v1.1 (25 Nov 2026: description says it is a travel guide published by Padel Stays). Site-wide head code, after the language switcher. Same @id as the homepage block, so they merge. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://padelnav.com/#organization","name":"PadelNav","url":"https://padelnav.com/","logo":"https://files.leadconnectorhq.com/file/6aff5d59b0c5b9afa372c8f2/padelnav-icon-192.png","description":"Free padel travel guide to visitor-friendly padel clubs by destination, published by Padel Stays: every club by area, how to book a court, when to go and what to do off court.","founder":{"@id":"https://dannysavage.com/#person"},"parentOrganization":{"@id":"https://padelstays.com/#organization"},"sameAs":["https://www.pinterest.com/padelnav/","https://www.linkedin.com/company/padelnav/","https://www.trustpilot.com/review/padelnav.com"]}</script>
+
+<!-- PN mobile nav v1 (8 Dec 2026): hide country links on phones so the menu fits one line -->
+<style>@media (max-width:860px){html body div.prx .nav .links a.hide{display:none!important}}</style>
+
+<!-- PN mobile template v2 (11 Dec 2026): phones only, hero photo credit stays on one line -->
+<style id="pn-mobile-template-v2">@media (max-width:700px){html body div.prx .hfig figcaption{line-height:1.55}html body div.prx .hfig figcaption a{display:inline!important;min-height:0!important;min-width:0!important;padding:14px 0!important}}</style>
+<style id="pn-card-pad-v1">@media(hover:none){div.prx .art .pn-fd .pn-card:hover{background:transparent!important}}@media(max-width:899px){div.prx .art .pn-fd .pn-card{padding:16px 12px 14px!important;margin:0 -12px!important}div.prx .art .pn-fd .pn-card:has(>.pn-own){padding-bottom:4px!important}}</style>
+<style id="pn-table-wrap-v1">@media(max-width:899px){div.prx .art table[style]{display:block!important;overflow-x:auto!important;max-width:100%!important;font-size:14px!important}div.prx .art table[style] th,div.prx .art table[style] td{overflow-wrap:break-word!important;word-break:normal!important;padding:7px 6px!important}}</style>
+<style id="pn-trip-cta-v1">.prx .art h2 + p:has(> a[href^="https://padelstays.com/"]:last-child){display:grid;grid-template-columns:minmax(0,1fr) 0;overflow:hidden}
+.prx .art h2 + p:has(> a[href^="https://padelstays.com/"]:last-child) > a[href^="https://padelstays.com/"]:last-child{grid-row:2;grid-column:1;justify-self:start;display:flex;align-items:center;justify-content:center;max-width:100%;box-sizing:border-box;min-height:48px;margin:18px 0 0;padding:12px 26px;background:#A8552F;border:1px solid #A8552F;color:#fff;font-weight:700;font-size:15px;line-height:1.35;text-align:center;text-decoration:none;border-radius:999px}
+.prx .art h2 + p:has(> a[href^="https://padelstays.com/"]:last-child) > a[href^="https://padelstays.com/"]:last-child:hover{background:#8A4325;border-color:#8A4325;color:#fff}
+.prx .art h2 + p:has(> a[href^="https://padelstays.com/"]:last-child) > a[href^="https://padelstays.com/"]:last-child:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+@media (max-width:520px){.prx .art h2 + p:has(> a[href^="https://padelstays.com/"]:last-child) > a[href^="https://padelstays.com/"]:last-child{justify-self:stretch}}</style>
+<style id="pn-lang-fix-v1">@media (max-width:860px){#pn-lang{position:absolute}}</style>

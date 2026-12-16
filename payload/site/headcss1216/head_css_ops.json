@@ -1,0 +1,19 @@
+{
+ "funnels": [
+  "rYImd91r9gpyfCxntYlb",
+  "YwHjLO3OjS5D0GoxBgl3"
+ ],
+ "headTrackingCode": {
+  "before_len": 13252,
+  "after_len": 15143,
+  "op": "append",
+  "before_tail": "ig figcaption a{display:inline!important;min-height:0!important;min-width:0!important;padding:14px 0!important}}</style>",
+  "append": "\n<style id=\"pn-card-pad-v1\">@media(hover:none){div.prx .art .pn-fd .pn-card:hover{background:transparent!important}}@media(max-width:899px){div.prx .art .pn-fd .pn-card{padding:16px 12px 14px!important;margin:0 -12px!important}div.prx .art .pn-fd .pn-card:has(>.pn-own){padding-bottom:4px!important}}</style>\n<style id=\"pn-table-wrap-v1\">@media(max-width:899px){div.prx .art table[style]{display:block!important;overflow-x:auto!important;max-width:100%!important;font-size:14px!important}div.prx .art table[style] th,div.prx .art table[style] td{overflow-wrap:break-word!important;word-break:normal!important;padding:7px 6px!important}}</style>\n<style id=\"pn-trip-cta-v1\">.prx .art h2 + p:has(> a[href^=\"https://padelstays.com/\"]:last-child){display:grid;grid-template-columns:minmax(0,1fr) 0;overflow:hidden}\n.prx .art h2 + p:has(> a[href^=\"https://padelstays.com/\"]:last-child) > a[href^=\"https://padelstays.com/\"]:last-child{grid-row:2;grid-column:1;justify-self:start;display:flex;align-items:center;justify-content:center;max-width:100%;box-sizing:border-box;min-height:48px;margin:18px 0 0;padding:12px 26px;background:#A8552F;border:1px solid #A8552F;color:#fff;font-weight:700;font-size:15px;line-height:1.35;text-align:center;text-decoration:none;border-radius:999px}\n.prx .art h2 + p:has(> a[href^=\"https://padelstays.com/\"]:last-child) > a[href^=\"https://padelstays.com/\"]:last-child:hover{background:#8A4325;border-color:#8A4325;color:#fff}\n.prx .art h2 + p:has(> a[href^=\"https://padelstays.com/\"]:last-child) > a[href^=\"https://padelstays.com/\"]:last-child:focus-visible{outline:3px solid #fff;outline-offset:-6px}\n@media (max-width:520px){.prx .art h2 + p:has(> a[href^=\"https://padelstays.com/\"]:last-child) > a[href^=\"https://padelstays.com/\"]:last-child{justify-self:stretch}}</style>\n<style id=\"pn-lang-fix-v1\">@media (max-width:860px){#pn-lang{position:absolute}}</style>"
+ },
+ "bodyTrackingCode": {
+  "before_len": 26705,
+  "after_len": 26061,
+  "op": "remove_tail",
+  "remove": "<style id=\"pn-card-pad-v1\">@media(hover:none){div.prx .art .pn-fd .pn-card:hover{background:transparent!important}}@media(max-width:899px){div.prx .art .pn-fd .pn-card{padding:16px 12px 14px!important;margin:0 -12px!important}div.prx .art .pn-fd .pn-card:has(>.pn-own){padding-bottom:4px!important}}</style>\n<style id=\"pn-table-wrap-v1\">@media(max-width:899px){div.prx .art table[style]{display:block!important;overflow-x:auto!important;max-width:100%!important;font-size:14px!important}div.prx .art table[style] th,div.prx .art table[style] td{overflow-wrap:break-word!important;word-break:normal!important;padding:7px 6px!important}}</style>\n"
+ }
+}
