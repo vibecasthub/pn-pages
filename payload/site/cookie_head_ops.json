@@ -1,0 +1,24 @@
+{
+ "target": "funnel headTrackingCode, both funnels (rYImd91r9gpyfCxntYlb, YwHjLO3OjS5D0GoxBgl3)",
+ "note": "BEFOREs are unique in both the current head (13,252) and the head-css new head (15,143), so apply in either order",
+ "updates": [
+  {
+   "id": "lang-cookie-1",
+   "before": "    d.innerHTML='<p style=\"margin:0;flex:1 1 280px\">We use essential cookies to run this site. With your OK we also use Google Analytics to see which pages help. <a href=\"'+PRIVACY+'\" style=\"color:inherit;text-decoration:underline\">Privacy</a></p>'+",
+   "after": "    var LG=/^\\/es(\\/|$)/.test(location.pathname)?'es':/^\\/nl(\\/|$)/.test(location.pathname)?'nl':'en',\n      TX={en:['We use essential cookies to run this site. With your OK we also use Google Analytics to see which pages help. ','Privacy','Accept essential','Accept all'],\n          es:['Usamos cookies esenciales para que el sitio funcione. Con tu permiso también usamos Google Analytics para ver qué páginas ayudan. ','Privacidad','Aceptar esenciales','Aceptar todas'],\n          nl:['We gebruiken essentiële cookies om de site te laten werken. Met jouw toestemming gebruiken we ook Google Analytics om te zien welke pagina’s helpen. ','Privacy','Alleen essentieel','Alles accepteren']}[LG];\n    d.innerHTML='<p style=\"margin:0;flex:1 1 280px\">'+TX[0]+'<a href=\"'+PRIVACY+'\" style=\"color:inherit;text-decoration:underline\">'+TX[1]+'</a></p>'+",
+   "count": 1
+  },
+  {
+   "id": "lang-cookie-2",
+   "before": "border:1px solid #bbb;border-radius:6px;background:#fff;color:#111;cursor:pointer\">Accept essential</button>'+",
+   "after": "border:1px solid #bbb;border-radius:6px;background:#fff;color:#111;cursor:pointer\">'+TX[2]+'</button>'+",
+   "count": 1
+  },
+  {
+   "id": "lang-cookie-3",
+   "before": "background:#111;color:#fff;cursor:pointer\">Accept all</button></div>';",
+   "after": "background:#111;color:#fff;cursor:pointer\">'+TX[3]+'</button></div>';",
+   "count": 1
+  }
+ ]
+}
